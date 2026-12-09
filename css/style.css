@@ -299,6 +299,19 @@ address { font-style: normal; }
 .fest-highlights li { margin-bottom: 8px; }
 .fest-highlights li:last-child { margin-bottom: 0; }
 .fest-highlights strong { color: var(--dark); }
+.event-toggle {
+  display: flex; align-items: center; gap: 8px; margin: 0 auto;
+  background: transparent; color: var(--orange); border: 2px solid var(--orange);
+  border-radius: 30px; padding: 10px 26px; cursor: pointer;
+  font-family: inherit; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+}
+.event-toggle::after { content: '▾'; font-size: 1rem; line-height: 1; transition: transform 0.2s; }
+.event-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.event-toggle:hover { background: var(--orange); color: #fff; }
+.event-body { margin-top: 28px; }
+.event-body[hidden] { display: none; }
 .poster-item {
   display: block; position: relative; border-radius: 12px; overflow: hidden;
   box-shadow: 0 8px 30px rgba(0,0,0,0.12); background: #fff;

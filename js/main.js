@@ -24,6 +24,23 @@ document.querySelectorAll('.amt-btn').forEach(btn => {
   });
 });
 
+// Event expand/hide toggles (collapsed by default; content stays visible without JS)
+document.querySelectorAll('.event-toggle').forEach(btn => {
+  const body = document.getElementById(btn.getAttribute('aria-controls'));
+  if (!body) return;
+  const set = open => {
+    body.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Hide details' : 'Show details & photos';
+  };
+  set(false);
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    set(open);
+    if (!open && btn.getBoundingClientRect().top < 0) btn.scrollIntoView({ block: 'center' });
+  });
+});
+
 // Active nav on scroll
 const sections = document.querySelectorAll('section[id]');
 window.addEventListener('scroll', () => {
