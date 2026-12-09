@@ -43,7 +43,7 @@ window.addEventListener('scroll', () => {
     '.section-tag', '.section-title', '.section-sub',
     '.two-col > *', '.info-photo', '.info-block .container > *',
     '.prabhupada-photo', '.prabhupada-text',
-    '.ratha-badge', '.ratha-detail',
+    '.ratha-badge', '.ratha-detail', '.fest-venue', '.fest-highlights',
     '.involved-photo', '.involved-overlay', '.inv-icon-item',
     '.schedule-subhead', '.meet-link-box',
     '.contact-info', '.map-box', '.qr-panel', '.donate-form-box',
