@@ -24,21 +24,26 @@ document.querySelectorAll('.amt-btn').forEach(btn => {
   });
 });
 
-// Event expand/hide toggles (collapsed by default; content stays visible without JS)
-document.querySelectorAll('.event-toggle').forEach(btn => {
-  const body = document.getElementById(btn.getAttribute('aria-controls'));
-  if (!body) return;
-  const set = open => {
-    body.hidden = !open;
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Hide details' : 'Show details & photos';
+// Festival place buttons: show one place's details at a time; click again (or "Hide details") to close.
+// Panels stay visible without JS.
+document.querySelectorAll('.fest-event').forEach(ev => {
+  const tabs = ev.querySelectorAll('.place-tab');
+  const show = id => {
+    tabs.forEach(t => {
+      const open = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-expanded', open);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !open;
+    });
   };
-  set(false);
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    set(open);
-    if (!open && btn.getBoundingClientRect().top < 0) btn.scrollIntoView({ block: 'center' });
-  });
+  show(null);
+  tabs.forEach(t => t.addEventListener('click', () => {
+    show(t.getAttribute('aria-expanded') === 'true' ? null : t.getAttribute('aria-controls'));
+  }));
+  ev.querySelectorAll('.panel-close').forEach(btn => btn.addEventListener('click', () => {
+    show(null);
+    const bar = ev.querySelector('.place-tabs');
+    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'center' });
+  }));
 });
 
 // Active nav on scroll
@@ -60,7 +65,7 @@ window.addEventListener('scroll', () => {
     '.section-tag', '.section-title', '.section-sub',
     '.two-col > *', '.info-photo', '.info-block .container > *',
     '.prabhupada-photo', '.prabhupada-text',
-    '.ratha-badge', '.ratha-detail', '.fest-venue', '.fest-highlights',
+    '.ratha-badge', '.ratha-detail', '.fest-event', '.fest-venue', '.fest-highlights',
     '.involved-photo', '.involved-overlay', '.inv-icon-item',
     '.schedule-subhead', '.meet-link-box',
     '.contact-info', '.map-box', '.qr-panel', '.donate-form-box',
