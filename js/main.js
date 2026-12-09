@@ -73,7 +73,7 @@ window.addEventListener('scroll', () => {
   ];
   // Containers whose direct children animate in a staggered sequence
   const staggerContainers = [
-    '.gather-grid', '.host-grid', '.poster-grid', '.deities-grid',
+    '.gather-grid', '.host-grid', '.poster-grid', '.fest-teaser-grid', '.deities-grid',
     '.events-grid', '.gallery-grid', '.schedule-grid', '.features-row',
     '.ratha-details', '.involved-icons'
   ];
